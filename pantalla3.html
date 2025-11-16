@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pantalla3 simple con estado</title>
+    <style>
+        body {
+            display: flex;
+            gap: 20px;
+        }
+
+        #miTablaContenedor,
+        #miFormulario {
+            width: 400px;
+            min-height: 400px;
+            border: 2px solid black;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="miFormulario">
+        <h2>Formulario de Pregunta</h2>
+        <form id="elForm">
+            <label>Pregunta:</label>
+            <input type="text" id="pregunta"><br><br>
+
+            <input type="radio" name="respuesta" value="Verdadero"> Verdadero
+            <input type="radio" name="respuesta" value="Falso"> Falso
+            <br><br>
+
+            <label>Puntuación (0-9)</label>
+            <input type="text" id="puntos" maxlength="1"><br><br>
+
+            <button type="button" onclick="window.location.href='pantalla2.html'">Atrás</button>
+            <input type="submit" value="Grabar">
+        </form>
+    </section>
+
+    <section id="output">
+        <div id="miTablaContenedor">Cargando preguntas...</div>
+    </section>
+
+    <script>
+        const CLAVE = 'preguntasSimples';
+
+        function obtenerPreguntas() {
+            let datos = localStorage.getItem(CLAVE);
+            if (datos) return JSON.parse(datos);
+            return [];
+        }
+
+        function guardarPreguntas(lista) {
+            localStorage.setItem(CLAVE, JSON.stringify(lista));
+        }
+
+        function mostrarTabla() {
+            let cont = document.getElementById('miTablaContenedor');
+            let preguntas = obtenerPreguntas();
+            let tabla = "<table><tr><th>Pregunta</th><th>Respuesta</th><th>Puntuación</th><th>Estado</th></tr>";
+
+            if (preguntas.length === 0) {
+                tabla += "<tr><td colspan='4'>No hay preguntas</td></tr>";
+            } else {
+                preguntas.forEach(function (p) {
+                    tabla += "<tr>" +
+                        "<td>" + p.pregunta + "</td>" +
+                        "<td>" + p.respuesta + "</td>" +
+                        "<td>" + p.puntuacion + "</td>" +
+                        "<td>" + p.estado + "</td>" +
+                        "</tr>";
+                });
+            }
+
+            tabla += "</table>";
+            cont.innerHTML = tabla;
+        }
+
+        document.getElementById('elForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            let pregunta = document.getElementById('pregunta').value;
+            let respuestaSel = document.querySelector('input[name="respuesta"]:checked');
+            let respuesta = "";
+            if (respuestaSel) {
+                respuesta = respuestaSel.value;
+            }
+            let puntos = document.getElementById('puntos').value;
+
+            let nueva = {
+                pregunta: pregunta,
+                respuesta: respuesta,
+                puntuacion: puntos,
+                estado: "Pendiente"
+            };
+
+            let lista = obtenerPreguntas();
+            lista.push(nueva);
+            guardarPreguntas(lista);
+            mostrarTabla();
+            this.reset();
+
+            setTimeout(function () {
+                lista[lista.length - 1].estado = "OK";
+                guardarPreguntas(lista);
+                mostrarTabla();
+            }, 5000);
+        });
+
+        mostrarTabla();
+    </script>
+
+</body>
+
+</html>

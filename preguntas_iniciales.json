@@ -1,0 +1,20 @@
+[
+  {
+    "pregunta": "El sol es una estrella.",
+    "respuesta": "Verdadero",
+    "puntuacion": 5,
+    "estado": "OK"
+  },
+  {
+    "pregunta": "¿El agua hierve a 90°C a nivel del mar?",
+    "respuesta": "Falso",
+    "puntuacion": 0,
+    "estado": "ERROR"
+  },
+  {
+    "pregunta": "¿El código HTML es JavaScript?",
+    "respuesta": "Falso",
+    "puntuacion": 8,
+    "estado": "OK"
+  }
+]
